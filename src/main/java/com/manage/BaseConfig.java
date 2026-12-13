@@ -1,0 +1,32 @@
+package com.manage;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.Properties;
+
+public class BaseConfig {
+	public static String getConfig(String key)  {
+		String path = "./src/main/resources/config.properties";
+		File file = new File(path);
+		FileInputStream fis = null;
+		try {
+			fis = new FileInputStream(file);
+		} catch (FileNotFoundException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		Properties pro = new Properties();
+		try {
+			pro.load(fis);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		String value = pro.get(key).toString();
+		return value;
+	}
+
+}
