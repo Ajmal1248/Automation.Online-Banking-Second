@@ -22,7 +22,7 @@ public class DriverManager {
 			driver = new InternetExplorerDriver();
 		}
 		//We can use contains and equalsIgnoreCase both ==> equalIsIgnoreCase is better because it removes Upper lower case sensitivity. 
-		if(browserName.equalsIgnoreCase("EDGE")) {
+		if(browserName.equalsIgnoreCase("Edge")) {
 		 driver = new EdgeDriver();
 		}
 		return driver;
